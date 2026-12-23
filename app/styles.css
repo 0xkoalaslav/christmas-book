@@ -50,7 +50,7 @@ noscript { color: var(--cream); }
 .pages { isolation: isolate; }
 
 /* ── Pages and artwork ───────────────────────────────────────────────────── */
-.scene { opacity: 0; transition: opacity 1.2s ease; overflow: hidden; }
+.scene { opacity: 0; transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
 .scene.on { opacity: 1; }
 .scene.leaving, .scene.leaving * { pointer-events: none !important; }
 
@@ -60,7 +60,8 @@ noscript { color: var(--cream); }
 
 .backdrop { width: 100%; height: 100%; }
 .backdrop > svg { display: block; width: 100%; height: 100%; }
-.painting { object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+.painting { object-fit: cover; opacity: 0; transition: opacity 0.4s ease; }
+.painting.video-layer { transition: opacity 0.3s ease; }
 .painting.on { opacity: 1; }
 .cutout { background-size: 100% 100%; }
 

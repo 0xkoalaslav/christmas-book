@@ -5,7 +5,7 @@ import { Fx, grainTile } from "./fx.js";
 import { fallbackSVG } from "./fallbacks.js";
 import { BUILDERS } from "./scenes.js";
 
-const CROSSFADE_MS = 1200;
+const CROSSFADE_MS = 950;
 const LAST_SCENE = 9;
 const OPENING_LEVEL = 0.6;
 const UNDERSCORE_LEVEL = 0.15;
@@ -65,25 +65,34 @@ class Scene {
     BUILDERS[data.id](this);
   }
 
-  /** Drawn stand-in first; painting (or video) fades in over it once loaded. */
+  /** Real painting first (preloaded); drawn stand-in ONLY if an image fails. */
   buildBackdrop() {
     const { data } = this;
-    this.art.append(el("div", "backdrop fallback", fallbackSVG(data.id)));
     const img = el("img", "backdrop painting");
     img.alt = "";
     img.draggable = false;
     this.art.append(img);
+
+    const showFallback = () => {
+      if (!this.art.querySelector(".fallback")) {
+        this.art.prepend(el("div", "backdrop fallback", fallbackSVG(data.id)));
+      }
+    };
+
     const cached = imageCache.get(data.image);
     this.painting = loadImage(data.image);
     if (cached && cached.state === "ok") {
-      // Already loaded: no stand-in flashing by on the page turn.
       img.style.transition = "none";
       img.classList.add("on");
       img.src = assetUrl(data.image);
     } else {
       this.painting.then((url) => {
-        if (!url) return;
+        if (!url) {
+          showFallback();
+          return;
+        }
         img.onload = () => img.classList.add("on");
+        img.onerror = showFallback;
         img.src = url;
       });
     }
@@ -91,8 +100,11 @@ class Scene {
     // Scenes 6 and 7 always stay as stills so the overlays line up.
     const videoUrl = data.id === 6 || data.id === 7 ? "" : assetUrl(data.video);
     if (videoUrl) {
-      const video = el("video", "backdrop painting");
-      Object.assign(video, { muted: true, loop: true, autoplay: true, playsInline: true, poster: assetUrl(data.image) });
+      const video = el("video", "backdrop painting video-layer");
+      Object.assign(video, {
+        muted: true, loop: true, autoplay: true, playsInline: true,
+        preload: "auto", poster: assetUrl(data.image),
+      });
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.onplaying = () => video.classList.add("on");
@@ -265,9 +277,11 @@ class App {
     this.setMuted(false);
   }
 
-  start() {
+  async start() {
     this.resize();
     this.listen();
+    // Wait for Scene 1's painting to decode before first paint so no placeholder flashes.
+    await loadImage(this.manifest.scenes[0].image);
     this.goTo(1);
     this.preload();
     this.lastFrame = performance.now();
@@ -276,10 +290,19 @@ class App {
 
   async preload() {
     const { scenes } = this.manifest;
-    await loadImage(scenes[0].image);
+    // Warm all scene stills + sprites in parallel so page turns are instant.
     Object.values(this.sprites).forEach(loadImage);
     loadImage(scenes[LAST_SCENE - 1].bookCoverSprite);
-    for (const s of scenes) await loadImage(s.image);
+    scenes.forEach((s) => {
+      loadImage(s.image);
+      const vUrl = s.id === 6 || s.id === 7 ? "" : assetUrl(s.video);
+      if (vUrl) {
+        const v = document.createElement("video");
+        v.preload = "auto";
+        v.muted = true;
+        v.src = vUrl;
+      }
+    });
   }
 
   /** URL of a sprite, or "" once it is known to be missing. */
