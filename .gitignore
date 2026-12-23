@@ -1,0 +1,8 @@
+# Keep raw uploads, drafts, agent prompts, and build outputs private/local
+inbox/
+dist/
+assets/refs/
+docs/
+prompts/
+CLAUDE.md
+.DS_Store

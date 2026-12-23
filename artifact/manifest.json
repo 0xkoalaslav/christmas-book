@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "2.0",
+  "project": "Archer and the Glowing Book",
+  "subtitle": "A Christmas Eve story from Uncle Stefan",
+  "recipient": {
+    "name": "Archer",
+    "age": 3
+  },
+  "sender": "Uncle Stefan",
+  "refrain": "Glow, little book, glow!",
+  "stage": {
+    "aspectRatio": "16:9",
+    "targetResolution": "1600x900",
+    "maxWebAssetKB": 300
+  },
+  "gift": {
+    "title": "Little Readers, Big Steps",
+    "pdfPath": "./assets/pdf/Little_Readers_Big_Steps.pdf",
+    "hostedPdfUrl": "https://drive.google.com/file/d/1ZcTrXmGie0naftsAZSke1btcUMSCJOn1/view?usp=sharing"
+  },
+  "references": {
+    "characterSheet": {
+      "path": "assets/refs/character-sheet.png",
+      "assetStatus": "generated"
+    },
+    "livingRoomMaster": {
+      "path": "assets/refs/living-room-master.png",
+      "assetStatus": "generated"
+    }
+  },
+  "style": {
+    "era": "1940s Technicolor Christmas Eve storybook",
+    "palette": {
+      "pineGreen": "#163024",
+      "burgundyShadow": "#3A141E",
+      "lamplightGold": "#F5C469",
+      "refrainGold": "#F7D070",
+      "warmCream": "#FDF6E7",
+      "pyjamaRed": "#B8322A"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "slug": "title",
+      "title": "TITLE",
+      "image": "assets/scenes/scene-01-title.png",
+      "assetStatus": "generated",
+      "interaction": "button",
+      "buttonLabel": "Begin the story",
+      "lines": [
+        "Archer and the Glowing Book",
+        "A Christmas Eve story from Uncle Stefan"
+      ],
+      "video": "assets/video/scene-01-title.mp4"
+    },
+    {
+      "id": 2,
+      "slug": "the-town",
+      "title": "THE TOWN",
+      "image": "assets/scenes/scene-02-town.png",
+      "assetStatus": "generated",
+      "interaction": "parent-paced",
+      "lines": [
+        "It was Christmas Eve, and the whole town was tucked under a blanket of snow.",
+        "Wait… down the lane, something warm had begun to glow."
+      ],
+      "video": "assets/video/scene-02-town.mp4"
+    },
+    {
+      "id": 3,
+      "slug": "the-window",
+      "title": "THE WINDOW",
+      "image": "assets/scenes/scene-03-window.png",
+      "assetStatus": "generated",
+      "interaction": "parent-paced",
+      "lines": [
+        "Look! One little window is shining brighter than all the rest.",
+        "Shall we peek inside?"
+      ],
+      "video": "assets/video/scene-03-window.mp4"
+    },
+    {
+      "id": 4,
+      "slug": "the-family",
+      "title": "THE FAMILY",
+      "image": "assets/scenes/scene-04-family.png",
+      "assetStatus": "generated",
+      "interaction": "parent-paced",
+      "lines": [
+        "Inside by the fire sat Mum, Dad, and Archer, all snuggled up tight.",
+        "And Klaus, the little white cat, quite sure every present was for him."
+      ],
+      "video": "assets/video/scene-04-family.mp4"
+    },
+    {
+      "id": 5,
+      "slug": "the-book",
+      "title": "THE BOOK",
+      "image": "assets/scenes/scene-05-book.png",
+      "assetStatus": "generated",
+      "interaction": "tap-anywhere",
+      "tapPrompt": "Tap the book, Archer!",
+      "hasRefrain": true,
+      "lines": [
+        "Tucked beneath the tree, a little book was waiting just for Archer.",
+        "Glow, little book, glow!"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "the-letters",
+      "title": "THE LETTERS",
+      "image": "assets/scenes/scene-06-letters.png",
+      "assetStatus": "generated",
+      "interaction": "tap-sequence-6",
+      "sequence": [
+        "A",
+        "R",
+        "C",
+        "H",
+        "E",
+        "R"
+      ],
+      "spatialNotes": "Keep upper 50% clear of painted letters for animated A-R-C-H-E-R arc.",
+      "beats": [
+        "Whoosh! Out swirl the letters!",
+        "Quick, Archer! Can you catch them?",
+        "A–R–C–H–E–R! Look! That's YOU!"
+      ],
+      "payoff": "Klaus swats playfully at the floating 'A', making it wobble and chime."
+    },
+    {
+      "id": 7,
+      "slug": "the-words-wake-up",
+      "title": "THE WORDS WAKE UP",
+      "image": "assets/scenes/scene-07-words.png",
+      "assetStatus": "generated",
+      "interaction": "tap-sequence-3-cumulative",
+      "hasRefrain": true,
+      "spatialNotes": "Empty starry sky in left window (x:5-32%, y:12-55%); uncluttered rug around right tree base (x:52-95%, y:72-92%). Do NOT paint moon, train, or Klaus into background.",
+      "openingLines": [
+        "Glow, little book, glow!",
+        "Now the words are waking up!"
+      ],
+      "words": [
+        {
+          "word": "MOON",
+          "caption": "MOON — Up floats a big silver moon in the window!",
+          "sprite": "assets/sprites/moon.png",
+          "spriteStatus": "generated",
+          "zone": {
+            "x": [
+              5,
+              32
+            ],
+            "y": [
+              12,
+              55
+            ]
+          }
+        },
+        {
+          "word": "TRAIN",
+          "caption": "TRAIN — Choo-choo! A little train puffs right round the tree!",
+          "sprite": "assets/sprites/train.png",
+          "spriteStatus": "generated",
+          "zone": {
+            "x": [
+              52,
+              95
+            ],
+            "y": [
+              72,
+              92
+            ]
+          }
+        },
+        {
+          "word": "CAT",
+          "caption": "CAT — Watch out! Klaus leaps up to chase it!",
+          "sprite": "assets/sprites/klaus-chase.png",
+          "spriteStatus": "generated",
+          "zone": {
+            "x": [
+              52,
+              95
+            ],
+            "y": [
+              72,
+              92
+            ]
+          }
+        }
+      ],
+      "closingLine": "Every word has a little magic hiding inside."
+    },
+    {
+      "id": 8,
+      "slug": "the-present",
+      "title": "THE PRESENT",
+      "image": "assets/scenes/scene-08-present.png",
+      "assetStatus": "generated",
+      "interaction": "tap-anywhere-or-button",
+      "hasRefrain": true,
+      "buttonLabel": "Open it, Archer!",
+      "lines": [
+        "Wait… there's one last present. And look, it's glowing!",
+        "Glow, little book, glow!"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "the-note",
+      "title": "THE NOTE",
+      "image": "assets/scenes/scene-09-note.png",
+      "assetStatus": "generated",
+      "interaction": "gift-reveal",
+      "spatialNotes": "Keep right two-thirds calm/uncluttered for crisp HTML stationery note; render book title in HTML if AI cover text is imprecise.",
+      "buttonLabel": "Open my book",
+      "secondaryLabel": "Read again",
+      "note": [
+        "Dear Archer,",
+        "The glowing book is real, and it's yours! It's called Little Readers, Big Steps, and it will help you learn to read.",
+        "Start with one letter. Then one word. And one day soon, you'll read a whole story to me. I can't wait.",
+        "Merry Christmas!",
+        "Love, Uncle Stefan"
+      ],
+      "bookCoverSprite": "assets/sprites/book-cover.png",
+      "bookCoverSpriteStatus": "generated"
+    }
+  ],
+  "backgroundMusic": "assets/audio/bgm.mp3",
+  "backgroundMusicMeta": {
+    "source": "Bing Crosby - White Christmas (1942 version, personal non-commercial use)",
+    "durationSeconds": 40,
+    "fadeInSeconds": 1.5,
+    "fadeOutSeconds": 3.0,
+    "syncBeats": [
+      {
+        "range": [
+          0,
+          14
+        ],
+        "cue": "Slow establishing shot with gentle falling snow and cool blue winter moonlight"
+      },
+      {
+        "range": [
+          14,
+          28
+        ],
+        "cue": "Slow zoom/pan toward a warm, amber-lit window"
+      },
+      {
+        "range": [
+          28,
+          36
+        ],
+        "cue": "Subtle golden sparkles/twinkling lights synced to the 'treetops glisten' moment"
+      },
+      {
+        "range": [
+          36,
+          40
+        ],
+        "cue": "Warm 1940s serif holiday title card shimmer as music fades gently"
+      }
+    ]
+  },
+  "phase3MediaLog": {
+    "videoStatus": "generated",
+    "videoNotes": "Scenes 1-4 generated in Google Flow (Omni 1.2 Flash, 16:9) from Phase 2 keyframes and optimized with ffmpeg for iPad Safari (H.264 main, yuv420p, muted, +faststart, <2.5MB each). Scenes 5-9 remain crisp still PNGs (Scenes 6 & 7 locked to stills for interactive sprite alignment).",
+    "audioStatus": "generated",
+    "audioNotes": "Trimmed user-supplied 1942 Bing Crosby White Christmas MP3 to 40s (1.5s fade-in, 3s fade-out) at assets/audio/bgm.mp3."
+  }
+}
